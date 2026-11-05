@@ -57,7 +57,13 @@ h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.005e
 .cta.ghost{background:transparent;color:var(--text);border:1px solid var(--edge)}.cta.ghost:hover{background:rgba(255,255,255,.08)}
 .cta:disabled{opacity:.6;cursor:wait}
 .cta:hover{background:#fff}.cta.ghost:hover{background:rgba(255,255,255,.08)}.cta:active{transform:scale(.99)}
-.no{font-size:12px;color:var(--gold);margin-bottom:4px;font-weight:700}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.no{font-size:12px;color:var(--gold);margin-bottom:4px;font-weight:700;letter-spacing:.04em}
+.newno{padding:22px 18px;border-radius:16px;border:1px solid rgba(214,191,155,.5);background:rgba(214,191,155,.08);margin-bottom:22px;text-align:center}
+.newno small{display:block;font-size:13px;font-style:italic;color:var(--sub)}
+.newno b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(22px,7vw,30px);letter-spacing:.06em;margin:10px 0 14px;color:var(--gold)}
+.newno button{border:1px solid var(--edge);background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:700;padding:10px 18px;border-radius:10px;cursor:pointer}
+.newno p{font-size:13px;color:var(--sub);margin-top:14px;line-height:1.5}
 .req{padding:20px;border-radius:14px;background:var(--in);border:1px solid var(--line);margin-bottom:12px}
 .req.ok{border-color:rgba(143,207,160,.45)}.req.no{border-color:rgba(233,134,134,.45)}
 .rh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -96,15 +102,16 @@ h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.005e
 
   <section class="glass card">
     <h2>Данные заявки</h2>
+    <div class="hp" aria-hidden="true"><label>Оставьте поле пустым<input id="hp" name="hp_check_x" type="text" tabindex="-1" autocomplete="off"></label></div>
     <p class="lead">Укажите достоверные данные: по ним будет произведено начисление.</p>
 
     <div class="f"><label for="vk">Ссылка на ВК</label>
-      <div class="hint">Ссылка на ваш профиль ВКонтакте. По ней заявка сопоставляется с вашим профилем.</div>
-      <div class="box"><input id="vk" type="url" inputmode="url" placeholder="https://vk.com/ваш_профиль" autocomplete="off"></div></div>
+      <div class="hint">Ссылка на ваш профиль ВКонтакте вида vk.com/id123456. По ней заявка сопоставляется с вашим профилем.</div>
+      <div class="box"><input id="vk" type="url" inputmode="url" placeholder="https://vk.com/id123456" autocomplete="off"></div></div>
 
     <div class="f"><label for="gid">ID</label>
       <div class="hint">Игровой ID, на который будет произведено начисление.</div>
-      <div class="box"><input id="gid" inputmode="numeric" placeholder="Например, 123456" autocomplete="off"></div></div>
+      <div class="box"><input id="gid" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" enterkeyhint="next" placeholder="Например, 123456" autocomplete="off"></div></div>
 
     <div class="f"><span class="lb">Социальная сеть</span>
       <div class="hint">Социальная сеть, в которой вы играете.</div>
@@ -122,59 +129,81 @@ h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.005e
 
   <section class="glass card" id="status">
     <h2 id="mh">Статус заявки</h2>
-    <p class="lead">Введите ссылку на профиль ВК, указанную в заявке. Будут показаны все заявки с этой ссылкой и их текущий статус.</p>
-    <div class="f" style="margin-bottom:14px"><label for="svk">Ссылка на ВК</label>
-      <div class="box" style="margin-top:8px"><input id="svk" type="url" inputmode="url" placeholder="https://vk.ru/ваш_профиль" autocomplete="off"></div></div>
+    <p class="lead">После отправки заявке присваивается номер. Введите его, чтобы узнать статус. Заявки, поданные с этого устройства, показываются автоматически.</p>
+    <div id="newno"></div>
+    <div class="f" style="margin-bottom:14px"><label for="scode">Номер заявки</label>
+      <div class="box" style="margin-top:8px"><input id="scode" placeholder="MP-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></div>
     <button class="cta ghost" id="check">Проверить статус</button>
     <div id="mine" style="margin-top:20px"></div>
   </section>
 </div>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbw7z1KMGWSCoL-CpPyyEyqs256_B98JLvyphQJA1RMa-Wh-8lyv65OG90L_LqXr1TYSIA/exec';
+const API='https://script.google.com/macros/s/AKfycbzN10hORy1BAiSqlwXVpHgLodMvGt3h3l-iveepaT3PDREaK7AUosSwevBbej9fFjlK5g/exec';
 const ITEMS={1:['Пояс','Пояс'],2:['Галстук','Галстук'],3:['Кепка','Балаклава'],4:['Колготки','Клинки'],5:['Сумка','Сумка'],6:['Сапоги','Сапоги'],7:['Топ','Футболка'],8:['Юбка','Штаны'],9:['Куртка','Куртка']};
 const T=' «Drain metallic»',$=s=>document.querySelector(s);
-const VKRE=/^(https?:\/\/)?((www|m)\.)?(vk\.(com|ru)|vkontakte\.ru)\/\S+/i;
+const VKRE=/^(?:https?:\/\/)?(?:www\.|m\.)?(?:vk\.com|vk\.ru|vkontakte\.ru)\/id[1-9]\d{0,11}\/?$/i;
+const validVk=raw=>{const f=String(raw).trim();if(f.length<8||f.length>150)return false;return VKRE.test(f.replace(/[?#].*$/,''))};
+const ID_RE=/^[0-9]{1,20}$/;
+let tok=null,tokAt=0;
+async function getToken(force){if(!force&&tok&&Date.now()-tokAt<100*60*1000)return tok;const r=await fetch(API+'?action=token');const d=await r.json();if(!d.ok)throw new Error(d.error||'bad');tok=d.t;tokAt=Date.now();return tok}
+const gidEl=$('#gid');
+const cleanId=()=>{const v=gidEl.value.replace(/[^0-9]/g,'').slice(0,20);if(v!==gidEl.value)gidEl.value=v};
+gidEl.addEventListener('beforeinput',e=>{if(e.data&&/[^0-9]/.test(e.data))e.preventDefault()});
+gidEl.addEventListener('input',cleanId);gidEl.addEventListener('paste',()=>setTimeout(cleanId,0));
+getToken().catch(()=>{});
 const ST={wait:['На рассмотрении','Заявка зарегистрирована и находится на рассмотрении.'],ok:['Одобрена','Заявка одобрена. Ожидайте начисления элемента.'],no:['Отклонена','Заявка отклонена по результатам рассмотрения. На данный уровень можно подать новую заявку.']};
-let net='ВК',gender=null,lvl=1,busy=false;const cache={};
+let net='ВК',gender=null,lvl=1,busy=false;const known={};
+const LS='modumpass_codes';
+const saved=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}};
+const save=c=>{try{localStorage.setItem(LS,JSON.stringify([...saved().filter(x=>x!==c),c].slice(-20)))}catch(e){}};
+const canon=s=>{let c=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length===8)c='MP'+c;return /^MP[A-Z0-9]{8}$/.test(c)?c:''};
+const fmt=c=>'MP-'+c.slice(2,6)+'-'+c.slice(6);
 const nm=l=>ITEMS[l][gender==='Ж'?0:1]+T;
 const norm=u=>u.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^(www\.|m\.)/,'').replace(/^(vk\.ru|vkontakte\.ru)/,'vk.com').replace(/[?#].*$/,'').replace(/\/+$/,'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const levelOf=item=>{const n=String(item).replace(T,'');return +(Object.keys(ITEMS).find(l=>ITEMS[l].includes(n))||0)};
-const mine=vk=>cache[norm(vk)]||[];
-const done=l=>VKRE.test($('#vk').value.trim())?mine($('#vk').value).find(r=>levelOf(r.item)==l&&r.status!=='no'):null;
-async function fetchStatus(vk){const r=await fetch(API+'?vk='+encodeURIComponent(vk.trim()));const d=await r.json();if(!d.ok)throw new Error('bad');cache[norm(vk)]=d.items;return d.items}
+const done=l=>Object.values(known).find(r=>levelOf(r.item)==l&&r.status!=='no');
+async function fetchCodes(codes){const r=await fetch(API+'?codes='+encodeURIComponent(codes.join(',')));const d=await r.json();if(!d.ok)throw new Error(d.error||'bad');return d.items}
 function lvls(){if(!gender){$('#lv').innerHTML='<div class="empty">Выберите пол, и здесь появятся элементы для каждого уровня.</div>';return}
  $('#lv').innerHTML=Object.keys(ITEMS).map(l=>{const d=done(l);return `<button data-l="${l}" aria-pressed="${l==lvl&&!d}" class="${d?'done':''}"><b>${l}</b><span>${nm(l)}<small>${l} уровень</small></span>${d?`<em class="st ${d.status==='ok'?'ok':''}">${ST[d.status][0]}</em>`:'<em></em>'}</button>`}).join('');
  document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(done(l)){toast(0,'Заявка уже подана','На данный уровень заявка уже была направлена.');return}lvl=l;lvls()})}
-function show(items){
- $('#mine').innerHTML=items.length?[...items].reverse().map(r=>`<div class="req ${r.status==='wait'?'':r.status}"><div class="no">Заявка № ${String(r.no).padStart(4,'0')}</div><div class="rh"><div><b>${esc(r.item)}</b><small>${esc(r.net)} · ${levelOf(r.item)} уровень</small></div><span class="chip">${ST[r.status][0]}</span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="last ${r.status==='wait'?'':'on'}"></i></div><p class="msg">${ST[r.status][1]}</p></div>`).join(''):'<div class="empty">Заявки по указанной ссылке не найдены.</div>'}
+function show(items,empty){
+ $('#mine').innerHTML=items.length?[...items].reverse().map(r=>`<div class="req ${r.status==='wait'?'':r.status}"><div class="no">Заявка № ${fmt(r.code)}</div><div class="rh"><div><b>${esc(r.item)}</b><small>${esc(r.net)} · ${levelOf(r.item)} уровень</small></div><span class="chip">${ST[r.status][0]}</span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="last ${r.status==='wait'?'':'on'}"></i></div><p class="msg">${ST[r.status][1]}</p></div>`).join(''):(empty?'<div class="empty">Заявка с таким номером не найдена. Проверьте правильность ввода.</div>':'')}
 function toast(ok,t,s){const e=$('#toast');$('#ti').textContent=ok?'✓':'!';$('#ti').style.background=ok?'var(--ok)':'var(--err)';$('#tt').textContent=t;$('#ts').textContent=s;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3600)}
 document.querySelectorAll('#net button').forEach(b=>b.onclick=()=>{net=b.dataset.n;document.querySelectorAll('#net button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 document.querySelectorAll('#gnd button').forEach(b=>b.onclick=()=>{gender=b.dataset.g;document.querySelectorAll('#gnd button').forEach(x=>x.setAttribute('aria-pressed',x===b));lvls()});
-let deb;$('#vk').oninput=()=>{lvls();clearTimeout(deb);const v=$('#vk').value.trim();if(!VKRE.test(v)||cache[norm(v)])return;deb=setTimeout(()=>fetchStatus(v).then(lvls).catch(()=>{}),700)};
 const scrollTo_=()=>setTimeout(()=>$('#status').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),350);
+function showNew(c){$('#newno').innerHTML=`<div class="newno"><small>Номер вашей заявки</small><b>${fmt(c)}</b><button id="copy" type="button">Скопировать номер</button><p>Сохраните этот номер. Он нужен для проверки статуса заявки и больше нигде не отображается.</p></div>`;
+ $('#copy').onclick=()=>{try{navigator.clipboard.writeText(fmt(c)).then(()=>toast(1,'Номер скопирован',fmt(c)),()=>toast(0,'Не удалось скопировать','Запишите номер вручную.'))}catch(e){toast(0,'Не удалось скопировать','Запишите номер вручную.')}}}
 $('#send').onclick=async()=>{if(busy)return;const vk=$('#vk').value.trim(),id=$('#gid').value.trim();
- if(!VKRE.test(vk)){toast(0,'Заявка не отправлена','Укажите ссылку на профиль ВКонтакте, например vk.ru/id1 или vk.com/name.');$('#vk').focus();return}
- if(!/^\d+$/.test(id)){toast(0,'Заявка не отправлена','Укажите игровой ID, используя только цифры.');$('#gid').focus();return}
+ if(!validVk(vk)){toast(0,'Заявка не отправлена','Укажите ссылку на профиль ВКонтакте вида vk.com/id123456.');$('#vk').focus();return}
+ if(!ID_RE.test(id)){toast(0,'Заявка не отправлена','Укажите игровой ID: только цифры.');$('#gid').focus();return}
  if(!gender){toast(0,'Заявка не отправлена','Укажите пол.');$('#gnd').scrollIntoView({block:'center'});return}
  if(done(lvl)){toast(0,'Заявка уже подана','На данный уровень заявка уже была направлена.');return}
+ if(Object.values(known).some(r=>r.status==='wait')){toast(0,'Заявка на рассмотрении','Новую заявку можно подать после одобрения или отклонения предыдущей.');return}
  busy=true;const btn=$('#send'),old=btn.textContent;btn.textContent='Отправка...';btn.disabled=true;
  try{
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({net,gid:id,gender,item:nm(lvl),vk})});
+  const token=await getToken();
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({net,gid:id,gender,item:nm(lvl),vk,token,hp_check_x:$('#hp').value})});
   const d=await r.json();
-  if(!d.ok){if(d.error==='duplicate'){await fetchStatus(vk).catch(()=>{});lvls();toast(0,'Заявка уже подана','На данный уровень заявка уже была направлена.')}else toast(0,'Не удалось записать заявку','Повторите попытку позже.');return}
-  const sent=lvl;let items=[];try{items=await fetchStatus(vk)}catch(e){}
-  const free=Object.keys(ITEMS).find(l=>!items.find(x=>levelOf(x.item)==l&&x.status!=='no'));if(free)lvl=+free;
-  $('#svk').value=vk;show(items);lvls();$('#gid').value='';
-  toast(1,'Заявка принята','№ '+String(d.no).padStart(4,'0')+' · '+nm(sent));scrollTo_();
+  if(!d.ok){if(['expired','rejected'].includes(d.error)){tok=null;getToken(true).catch(()=>{})}
+   const M={duplicate:['Заявка уже подана','На данный уровень заявка уже была направлена.'],closed:['Приём заявок закрыт','Приём заявок временно приостановлен.'],busy:['Слишком много обращений','Повторите попытку через некоторое время.'],rate:['Слишком частая отправка','Повторите попытку через минуту.'],pending:['Заявка на рассмотрении','Новую заявку можно подать после одобрения или отклонения предыдущей.'],limit:['Достигнут лимит заявок','С этой ссылкой на ВК уже связано максимальное число ID.'],conflict:['Данные не совпадают','Указанный ID уже связан с другой ссылкой на ВК.'],fast:['Форма отправлена слишком быстро','Проверьте данные и повторите отправку через несколько секунд.'],expired:['Время заполнения истекло','Повторите отправку.'],rejected:['Заявка не отправлена','Обновите страницу и повторите попытку.']};
+   const E=M[d.error]||(String(d.error).startsWith('invalid')?['Заявка не отправлена','Проверьте корректность ID и ссылки на ВК.']:['Не удалось записать заявку','Повторите попытку позже.']);toast(0,E[0],E[1]);return}
+  const c=canon(d.no),sent=lvl;
+  known[c]={code:c,net,item:nm(sent),status:'wait'};save(c);tok=null;getToken(true).catch(()=>{});
+  const free=Object.keys(ITEMS).find(l=>!done(l));if(free)lvl=+free;
+  showNew(c);show(Object.values(known));$('#scode').value='';lvls();
+  toast(1,'Заявка принята','№ '+fmt(c));scrollTo_();
  }catch(e){toast(0,'Не удалось записать заявку','Проверьте соединение и повторите попытку.')}
  finally{busy=false;btn.textContent=old;btn.disabled=false}};
-$('#check').onclick=async()=>{const v=$('#svk').value.trim();if(!VKRE.test(v)){toast(0,'Проверка не выполнена','Укажите ссылку на профиль ВКонтакте, указанную в заявке.');$('#svk').focus();return}
+$('#check').onclick=async()=>{const c=canon($('#scode').value);if(!c){toast(0,'Проверка не выполнена','Введите номер заявки в формате MP-XXXX-XXXX.');$('#scode').focus();return}
  const b=$('#check'),old=b.textContent;b.textContent='Проверка...';b.disabled=true;
- try{show(await fetchStatus(v));lvls()}catch(e){toast(0,'Проверка не выполнена','Не удалось получить данные. Повторите попытку позже.')}
+ try{const items=await fetchCodes([c]);$('#newno').innerHTML='';items.forEach(r=>{known[r.code]=r});if(items.length)save(c);show(items,true);lvls()}
+ catch(e){toast(0,'Проверка не выполнена','Не удалось получить данные. Повторите попытку позже.')}
  finally{b.textContent=old;b.disabled=false}};
-lvls();show([]);$('#mine').innerHTML='';
+lvls();
+(async()=>{const s=saved().map(canon).filter(Boolean);if(!s.length)return;try{const items=await fetchCodes(s);items.forEach(r=>known[r.code]=r);show(Object.values(known));lvls()}catch(e){}})();
 </script>
 </body>
 </html>
