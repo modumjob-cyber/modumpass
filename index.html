@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#18111f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MODUM PASS — Заявка на элемент</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,81 +15,193 @@
 @font-face{font-family:"Involve";font-weight:500;src:local("Involve Medium"),url("fonts/Involve-Medium.woff2") format("woff2"),url("fonts/Involve-Medium.otf") format("opentype")}
 @font-face{font-family:"Involve";font-weight:700;src:local("Involve Bold"),url("fonts/Involve-Bold.woff2") format("woff2"),url("fonts/Involve-Bold.otf") format("opentype")}
 :root{
- --bg:#110d11;--text:#f3eeee;--sub:rgba(243,238,238,.56);--glass:rgba(255,255,255,.045);--edge:rgba(255,255,255,.13);--in:rgba(255,255,255,.04);--line:rgba(255,255,255,.11);
- --gold:#d6bf9b;--ok:#8fcfa0;--err:#e98686;
+ --text:#fbf7fb;--sub:rgba(251,247,251,.68);
+ --gold:#e4cfdc;--ok:#9fd6b2;--err:#eaa0a0;
+ --edge:rgba(255,255,255,.24);--line:rgba(255,255,255,.16);
  --serif:"Vogue","Playfair Display",Georgia,serif;--sans:"Involve","Manrope",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.5;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding:max(22px,env(safe-area-inset-top,0px)) 16px max(40px,env(safe-area-inset-bottom,0px))}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 45% at 15% 0%,rgba(120,60,90,.34),transparent 70%),radial-gradient(60% 40% at 100% 55%,rgba(70,60,120,.22),transparent 70%)}
+body{font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.5;color:var(--text);background:#1b1030;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding:max(22px,env(safe-area-inset-top,0px)) 16px max(48px,env(safe-area-inset-bottom,0px))}
+
+/* Фон: мягкий цветной градиент, сквозь который видно стекло */
+.bg{position:fixed;inset:0;z-index:-1;transform:translateZ(0);background:radial-gradient(70% 45% at 8% 6%,rgba(190,70,140,.55),transparent 70%),radial-gradient(65% 45% at 100% 42%,rgba(90,80,215,.5),transparent 70%),radial-gradient(70% 45% at 5% 98%,rgba(200,115,85,.38),transparent 70%),#18111f}
+.orb{display:none}
+
 .wrap{max-width:560px;margin:0 auto}
-.logo{display:block;width:96px;margin:6px auto 26px;opacity:.95}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--edge);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
-.hero{padding:32px 28px;margin-bottom:14px}
-h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,8.5vw,44px);line-height:1.08;letter-spacing:-.01em}
-.bar{width:56px;height:2px;background:var(--gold);margin:20px 0}
-.hero p{color:var(--sub);font-size:16px;line-height:1.65}
-.card{padding:28px 24px;margin-bottom:14px}
-h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.005em;margin-bottom:6px}
-.lead{color:var(--sub);font-size:14px;margin-bottom:26px;line-height:1.55}
-.f{margin-bottom:26px}
-.f>label,.f>.lb{display:block;font-weight:700;font-size:15px;margin-bottom:3px}
-.hint{font-size:13px;font-weight:400;font-style:italic;color:var(--sub);line-height:1.5;margin-bottom:11px}
-.box{background:var(--in);border:1px solid var(--line);border-radius:12px;height:52px;padding:0 16px;display:flex;align-items:center;transition:.2s}
-.box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,191,155,.14)}
+.logo{display:block;width:92px;margin:6px auto 24px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.35))}
+
+/* Стеклянная панель */
+.glass{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28)}
+.hero{padding:36px 28px;margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,9vw,46px);line-height:1.06;letter-spacing:-.015em}
+h1::before{content:"MODUM PASS";display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--gold);margin-bottom:16px}
+.bar{width:52px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f6c9e2,rgba(246,201,226,0));margin:22px 0 20px}
+.hero p{color:var(--sub);font-size:15.5px;line-height:1.65}
+.card{padding:30px 22px;margin-bottom:16px}
+h2{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.01em;margin-bottom:8px}
+.lead{color:var(--sub);font-size:14px;margin-bottom:28px;line-height:1.55}
+.f{margin-bottom:28px}
+.f>label,.f>.lb{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.hint{font-size:13px;font-weight:400;font-style:italic;color:var(--sub);line-height:1.5;margin-bottom:12px}
+
+/* Поля */
+.box{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:18px;height:56px;padding:0 20px;display:flex;align-items:center;transition:border-color .2s,background .2s,box-shadow .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.box:focus-within{border-color:rgba(246,201,226,.8);background:rgba(255,255,255,.15);box-shadow:0 0 0 4px rgba(246,201,226,.16)}
 .box input{border:0;background:transparent;font:inherit;color:var(--text);outline:0;width:100%}
-.box input::placeholder{color:rgba(243,238,238,.34)}
-.net{display:grid;grid-template-columns:1fr 1fr;background:var(--in);border:1px solid var(--line);border-radius:12px;padding:3px}
-.net button{height:46px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:700;color:var(--sub);cursor:pointer;transition:.2s}
-.net button[aria-pressed=true]{background:rgba(255,255,255,.12);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.lv{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.lv button{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:14px 16px;font:inherit;color:var(--text);cursor:pointer;transition:.2s;position:relative}
-.lv button:last-child{border-bottom:0}
-.lv b{font-family:var(--serif);font-size:24px;line-height:1;font-weight:700;color:var(--sub)}
-.lv span{font-size:15px;line-height:1.3}
-.lv small{display:block;font-size:12px;font-weight:400;font-style:italic;color:var(--sub)}
-.lv em{font-style:normal;font-size:12px;color:var(--sub)}
-.lv button[aria-pressed=true]{background:rgba(214,191,155,.11)}
-.lv button[aria-pressed=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.box input::placeholder{color:rgba(251,247,251,.42)}
+
+/* Переключатели */
+.net{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:20px;padding:4px}
+.net button{height:46px;border:0;border-radius:16px;background:transparent;font:inherit;font-weight:700;color:var(--sub);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.net button:hover{color:var(--text)}
+.net button[aria-pressed=true]{color:var(--text);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+
+/* Уровни — сетка плиток */
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lv .empty{grid-column:1/-1}
+.lv button{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:112px;padding:14px 12px;text-align:left;border:1px solid rgba(255,255,255,.11);border-radius:18px;background:rgba(255,255,255,.05);font:inherit;color:var(--text);cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.lv button:hover{background:rgba(255,255,255,.1)}
+.lv button:active{transform:scale(.97)}
+.lv b{display:block;font-family:var(--serif);font-size:30px;line-height:1;font-weight:700;color:var(--sub);margin-bottom:12px}
+.lv span{font-size:12.5px;line-height:1.35;word-break:break-word}
+.lv em{font-style:normal}
+.lv em:empty{display:none}
+.lv button[aria-pressed=true]{border-color:rgba(228,207,220,.7);background:rgba(228,207,220,.13)}
 .lv button[aria-pressed=true] b{color:var(--gold)}
-.lv button.done{cursor:default}.lv button.done span{color:var(--sub)}
-.lv em.st{font-weight:700;padding:4px 10px;border-radius:8px;border:1px solid rgba(214,191,155,.45);color:var(--gold)}.lv em.st.ok{color:var(--ok);border-color:rgba(143,207,160,.5)}
-.cta{width:100%;height:56px;border:0;border-radius:12px;background:var(--text);color:#17111a;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:.2s}
-.cta.ghost{background:transparent;color:var(--text);border:1px solid var(--edge)}.cta.ghost:hover{background:rgba(255,255,255,.08)}
+.lv button.done{cursor:default;opacity:.8}.lv button.done:hover{background:rgba(255,255,255,.05)}.lv button.done:active{transform:none}.lv button.done span{color:var(--sub)}
+.lv em.st{margin-top:auto;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.3;border:1px solid rgba(228,207,220,.45);color:var(--gold)}.lv em.st.ok{color:var(--ok);border-color:rgba(159,214,178,.5)}
+.lv button.done span{margin-bottom:8px}
+
+/* Кнопки */
+.cta{width:100%;height:56px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:linear-gradient(135deg,#a8668f 0%,#7466b8 100%);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:filter .2s,transform .12s;box-shadow:0 10px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22)}
+.cta:hover{filter:brightness(1.08)}.cta:active{transform:scale(.985)}
+.cta.ghost{background:rgba(255,255,255,.12);color:var(--text);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.cta.ghost:hover{background:rgba(255,255,255,.2);filter:none}
 .cta:disabled{opacity:.6;cursor:wait}
-.cta:hover{background:#fff}.cta.ghost:hover{background:rgba(255,255,255,.08)}.cta:active{transform:scale(.99)}
 .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-.no{font-size:12px;color:var(--gold);margin-bottom:4px;font-weight:700;letter-spacing:.04em}
-.newno{padding:22px 18px;border-radius:16px;border:1px solid rgba(214,191,155,.5);background:rgba(214,191,155,.08);margin-bottom:22px;text-align:center}
+
+/* Номер заявки */
+.req>.no{font-size:12px;color:var(--gold);margin-bottom:6px;font-weight:700;letter-spacing:.06em}
+.newno{padding:24px 18px;border-radius:24px;border:1px solid rgba(246,201,226,.5);background:rgba(246,201,226,.12);margin-bottom:24px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .newno small{display:block;font-size:13px;font-style:italic;color:var(--sub)}
-.newno b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(22px,7vw,30px);letter-spacing:.06em;margin:10px 0 14px;color:var(--gold)}
-.newno button{border:1px solid var(--edge);background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:700;padding:10px 18px;border-radius:10px;cursor:pointer}
-.newno p{font-size:13px;color:var(--sub);margin-top:14px;line-height:1.5}
-.req{padding:20px;border-radius:14px;background:var(--in);border:1px solid var(--line);margin-bottom:12px}
-.req.ok{border-color:rgba(143,207,160,.45)}.req.no{border-color:rgba(233,134,134,.45)}
+.newno b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(22px,7vw,28px);letter-spacing:.06em;margin:10px 0 16px;color:#fff}
+.newno button{border:1px solid var(--edge);background:rgba(255,255,255,.14);color:var(--text);font:inherit;font-size:14px;font-weight:700;padding:11px 20px;border-radius:14px;cursor:pointer}
+.newno button:hover{background:rgba(255,255,255,.22)}
+.newno p{font-size:13px;color:var(--sub);margin-top:16px;line-height:1.5}
+
+/* Карточки заявок */
+.req{padding:20px;border-radius:24px;background:rgba(255,255,255,.09);border:1px solid var(--line);margin-bottom:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.req.ok{border-color:rgba(159,227,184,.5)}.req.no{border-color:rgba(255,163,163,.5)}
 .rh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .rh b{font-family:var(--serif);font-size:20px;line-height:1.2}
 .rh small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
-.chip{flex:none;font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;color:var(--gold);border:1px solid rgba(214,191,155,.45)}
-.req.ok .chip{color:var(--ok);border-color:rgba(143,207,160,.5)}.req.no .chip{color:var(--err);border-color:rgba(233,134,134,.5)}
-.steps{display:flex;gap:5px;margin:16px 0 12px}
-.steps i{flex:1;height:2px;background:var(--line)}
-.steps i.on{background:var(--gold)}.req.ok .steps i{background:var(--ok)}.req.no .steps i.last{background:var(--err)}
+.chip{flex:none;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--gold);border:1px solid rgba(246,201,226,.5);background:rgba(246,201,226,.1)}
+.req.ok .chip{color:var(--ok);border-color:rgba(159,227,184,.55);background:rgba(159,227,184,.1)}.req.no .chip{color:var(--err);border-color:rgba(255,163,163,.55);background:rgba(255,163,163,.1)}
+.steps{display:flex;gap:6px;margin:18px 0 14px}
+.steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.16)}
+.steps i.on{background:#f6c9e2}.req.ok .steps i{background:var(--ok)}.req.no .steps i.last{background:var(--err)}
 .msg{font-size:14px;line-height:1.55;color:var(--sub)}.req.ok .msg,.req.no .msg{color:var(--text)}
-.empty{text-align:center;color:var(--sub);font-size:14px;padding:20px 8px;line-height:1.6}
+.empty{text-align:center;color:var(--sub);font-size:14px;padding:22px 12px;line-height:1.6}
 .demo{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.demo button{border:1px dashed var(--line);background:transparent;color:var(--sub);font:inherit;font-size:12px;padding:8px 14px;border-radius:8px;cursor:pointer}
+.demo button{border:1px dashed var(--line);background:transparent;color:var(--sub);font:inherit;font-size:12px;padding:8px 14px;border-radius:10px;cursor:pointer}
 .demo button[aria-pressed=true]{color:var(--text);border-color:var(--edge)}
-.toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top,0px));transform:translate(-50%,-170%);z-index:9;display:flex;gap:12px;align-items:center;padding:13px 20px 13px 14px;border-radius:16px;background:rgba(34,26,36,.82);transition:transform .45s cubic-bezier(.2,1,.3,1);max-width:92vw}
+
+/* Уведомление */
+.toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top,0px));transform:translate(-50%,-170%);z-index:9;display:flex;gap:12px;align-items:center;padding:13px 22px 13px 14px;border-radius:20px;background:rgba(48,32,66,.96);border:1px solid rgba(255,255,255,.16);transition:transform .4s cubic-bezier(.2,1,.3,1);max-width:92vw}
 .toast.on{transform:translate(-50%,0)}
-.toast i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#10210f;font-style:normal;font-weight:700;font-size:14px;flex:none}
+.toast i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#10210f;font-style:normal;font-weight:700;font-size:14px;flex:none}
 .toast b{display:block;font-size:15px;line-height:1.25}.toast span{font-size:13px;color:var(--sub)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Нумерация шагов формы */
+.card:not(#status){counter-reset:st}
+.card:not(#status) .f>label::before,.card:not(#status) .f>.lb::before{counter-increment:st;content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;border-radius:50%;vertical-align:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);font-size:12px;font-weight:700;letter-spacing:0;color:var(--text)}
+/* Заметка про сроки */
+.hero p+p{margin-top:12px}
+.hero p.note{margin-top:18px!important;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--gold);font-size:13.5px;line-height:1.6}
+/* Подпись коллекции в плитке */
+.lv span{font-weight:700;font-size:13px}
+.lv small{display:block;margin-top:3px;font-size:11px;font-weight:400;font-style:normal;color:var(--sub)}
+
+/* Ссылка на ВК */
+.vk{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 18px 12px 12px;border-radius:20px;text-decoration:none;color:var(--text);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:background .2s,transform .15s}
+.vk:hover{background:rgba(255,255,255,.14)}.vk:active{transform:scale(.985)}
+.vk i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#b0709a,#7a69be);border:1px solid rgba(255,255,255,.28);font-style:normal;font-weight:700;font-size:14px;letter-spacing:.02em;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.25)}
+.vk span{flex:1;min-width:0}
+.vk b{display:block;font-size:15px;line-height:1.25}
+.vk small{display:block;font-size:13px;color:var(--sub)}
+.vk::after{content:"↗";font-size:18px;color:var(--sub);transition:transform .2s,color .2s}
+.vk:hover::after{color:var(--text);transform:translate(2px,-2px)}
+/* Выбранный элемент */
+.pick{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:14px;line-height:1.4;color:var(--sub)}
+.pick:empty{display:none}
+.pick b{color:var(--text)}
+.pick em{font-style:normal;color:var(--gold);white-space:nowrap}
+#send:not(:disabled)::after{content:"→";display:inline-block;margin-left:10px;transition:transform .2s}
+#send:not(:disabled):hover::after{transform:translateX(3px)}
+/* Подвал */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 0;font-size:12px;letter-spacing:.08em;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:1px;transition:color .2s}
+.foot a:hover{color:var(--text)}
+.foot span{letter-spacing:.28em;font-weight:700;opacity:.7}
+
+/* Иконки соцсетей */
+.net button{display:flex;align-items:center;justify-content:center;gap:9px}
+.ic{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1;transition:background .2s,border-color .2s}
+.net button[aria-pressed=true] .ic{background:linear-gradient(145deg,#b0709a,#7a69be);border-color:rgba(255,255,255,.3);color:#fff}
+
+/* ===== Подсказки ===== */
+.hint{font-style:normal;font-weight:400;font-size:13.5px;line-height:1.55;color:rgba(251,247,251,.66);margin-bottom:13px}
+.hint b{color:var(--text);font-weight:700}
+.hint code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);color:var(--gold);white-space:nowrap}
+/* ===== Отправка ===== */
+@keyframes spin{to{transform:rotate(360deg)}}
+#send:disabled::after,#check:disabled::after{content:"";display:inline-block;width:15px;height:15px;margin-left:10px;vertical-align:-2px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.newno{position:relative;padding:28px 20px 24px;border-radius:26px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.25);animation:rise .5s cubic-bezier(.2,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.okc{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;color:#0f2417;background:linear-gradient(145deg,#b4ecc8,#7fcf9d);box-shadow:0 8px 22px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+.newno h3{font-family:var(--serif);font-size:24px;line-height:1.15;margin-bottom:6px}
+.newno small{font-size:13px;font-style:normal;color:var(--sub)}
+.newno b{display:inline-block;margin:14px 0 16px;padding:12px 18px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 2px 8px rgba(0,0,0,.25);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(20px,6.4vw,26px);letter-spacing:.08em;color:#fff}
+.newno button{display:block;margin:0 auto;padding:12px 22px;border-radius:14px}
+.newno p{max-width:34ch;margin:16px auto 0;font-size:13px;line-height:1.55}
+/* ===== Просмотр заявок ===== */
+.req{padding:20px 18px;border-radius:24px;background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);margin-bottom:14px}
+.req.ok{border-color:rgba(159,214,178,.5)}.req.no{border-color:rgba(234,160,160,.5)}
+.req>.no{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--sub)}
+.rh b{font-size:21px}
+.rh small{margin-top:3px;font-size:13px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 16px}
+.tl .s{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:11.5px;color:rgba(251,247,251,.45)}
+.tl .s::before{content:"";position:absolute;top:7px;right:50%;width:100%;height:2px;background:rgba(255,255,255,.14)}
+.tl .s:first-child::before{display:none}
+.tl .s i{position:relative;z-index:1;width:16px;height:16px;border-radius:50%;background:#2a2036;border:2px solid rgba(255,255,255,.22)}
+.tl .s.on,.tl .s.cur,.tl .s.bad{color:var(--text)}
+.tl .s.on i{background:var(--gold);border-color:var(--gold)}
+.tl .s.on::before{background:var(--gold)}
+.tl .s.cur i{border-color:var(--gold);box-shadow:0 0 0 4px rgba(228,207,220,.18)}
+.tl .s.cur::before{background:linear-gradient(90deg,var(--gold),rgba(255,255,255,.14))}
+.req.ok .tl .s.on i{background:var(--ok);border-color:var(--ok)}.req.ok .tl .s.on::before{background:var(--ok)}
+.tl .s.bad i{background:var(--err);border-color:var(--err)}.tl .s.bad::before{background:var(--err)}
+.msg{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);font-size:13.5px}
+.req.ok .msg{background:rgba(159,214,178,.1);border-color:rgba(159,214,178,.25)}
+.req.no .msg{background:rgba(234,160,160,.1);border-color:rgba(234,160,160,.25)}
+.msg+.msg{margin-top:8px!important}
+/* ===== Уведомление ===== */
+.toast{padding:14px 22px 14px 14px;border-radius:20px;background:rgba(40,28,56,.97);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.toast i{width:34px;height:34px;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.toast b{font-size:15px}.toast span{display:block;margin-top:1px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.newno{animation:none}#send:disabled::after,#check:disabled::after{animation:none}}
+/* Важные предупреждения */
+.warn{position:relative;margin:0 0 13px;padding:11px 14px 11px 44px;border-radius:14px;background:rgba(236,190,110,.11);border:1px solid rgba(236,190,110,.32);font-size:13.5px;line-height:1.5;color:rgba(251,247,251,.92)}
+.warn::before{content:"!";position:absolute;left:12px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ecbe6e;color:#2b1a05;font-weight:700;font-size:13px}
+.vk i{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.22);color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(58,34,82,.92)}}
+@media(max-width:400px){.hero{padding:30px 22px}.card{padding:26px 16px}.lv{gap:8px}.lv button{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i></div>
 <div class="toast glass" id="toast" role="status"><i id="ti"></i><div><b id="tt"></b><span id="ts"></span></div></div>
 
 <div class="wrap">
@@ -97,8 +210,10 @@ h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.005e
   <section class="glass hero">
     <h1>Заявка на элемент</h1>
     <div class="bar"></div>
-    <p>Для получения элемента мерча выберите уровень и направьте заявку. Статус рассмотрения можно проверить ниже, в разделе «Статус заявки».</p>
-    <p style="margin-top:12px">Начисление предметов производится в срок до 30 рабочих дней. Срок ориентировочный.</p>
+    <p>Для получения элемента костюма «Drain metallic» выберите уровень, соответствующий вашему текущему уровню в пропуске, и направьте заявку. Если выбранный уровень окажется ниже фактически достигнутого, заявка будет отменена.</p>
+    <p>Статус рассмотрения можно проверить в разделе «Статус заявки».</p>
+    <p class="note">Срок начисления от проекта составляет до 30 рабочих дней и является ориентировочным. Процесс и сроки начисления не входят в компетенцию администрации журнала, поэтому мы не можем гарантировать точные сроки или повлиять на их соблюдение.</p>
+    <a class="vk" href="https://vk.ru/modumava" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></i><span><b>Группа проекта</b><small>ВКонтакте · vk.ru/modumava</small></span></a>
   </section>
 
   <section class="glass card">
@@ -106,25 +221,28 @@ h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.005e
     <div class="hp" aria-hidden="true"><label>Оставьте поле пустым<input id="hp" name="hp_check_x" type="text" tabindex="-1" autocomplete="off"></label></div>
     <p class="lead">Укажите достоверные данные: по ним будет произведено начисление.</p>
 
-    <div class="f"><label for="vk">Ссылка на ВК</label>
-      <div class="hint">Ссылка на ваш профиль ВКонтакте вида vk.com/id123456. По ней заявка сопоставляется с вашим профилем.</div>
+    <div class="f"><label for="vk">Профиль ВКонтакте</label>
+      <div class="hint">Укажите ссылку на ваш профиль ВКонтакте (формат: <code>vk.com/id123456</code>). Она необходима для идентификации профиля и сопоставления с поданной заявкой на начисление элемента костюма.</div>
       <div class="box"><input id="vk" type="url" inputmode="url" placeholder="https://vk.com/id123456" autocomplete="off"></div></div>
 
     <div class="f"><label for="gid">Социальный ID</label>
-      <div class="hint">Цифровой социальный ID, на который будет произведено начисление. Это не ID из игрового чата. Скопируйте его из цифровой ссылки на профиль: число после id в ссылке vk.com/id123456.</div>
+      <div class="hint">Укажите цифровой ID вашего профиля, необходимый для начисления элемента.</div>
+      <div class="warn">Если вы играете через Яндекс Игры, укажите в этом поле именно ваш игровой ID из чата.</div>
       <div class="box"><input id="gid" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" enterkeyhint="next" placeholder="Например, 123456" autocomplete="off"></div></div>
 
-    <div class="f"><span class="lb">Социальная сеть</span>
-      <div class="hint">Социальная сеть, в которой вы играете.</div>
-      <div class="net" id="net"><button class="pill" aria-pressed="true" data-n="ВК">ВКонтакте</button><button class="pill" aria-pressed="false" data-n="ОК">Одноклассники</button></div></div>
+    <div class="f"><span class="lb">Платформа</span>
+      <div class="hint">Выберите платформу, на которой вы играете: ВКонтакте или Одноклассники.</div>
+      <div class="warn">Если вы играете через Яндекс Игры, выберите «ВКонтакте».</div>
+      <div class="net" id="net"><button class="pill" aria-pressed="true" data-n="ВК"><span class="ic">VK</span>ВКонтакте</button><button class="pill" aria-pressed="false" data-n="ОК"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M6.2 12.6c3.5 2.5 8.1 2.5 11.6 0"/><path d="M8.6 21.4 12 17l3.4 4.4"/></svg></span>Одноклассники</button></div></div>
 
     <div class="f"><span class="lb">Пол</span>
-      <div class="hint">От пола зависит, какие элементы доступны для выбора.</div>
+      <div class="hint">От пола зависит набор элементов.</div>
       <div class="net" id="gnd"><button aria-pressed="false" data-g="Ж">Женский</button><button aria-pressed="false" data-g="М">Мужской</button></div></div>
 
-    <div class="f"><span class="lb">Уровень</span>
-      <div class="hint">Выберите уровень. Список элементов зависит от выбранного пола. На один уровень принимается одна заявка.</div>
+    <div class="f"><span class="lb">Уровень в пропуске</span>
+      <div class="hint">Один уровень — одна заявка.</div>
       <div class="lv" id="lv"></div></div>
+    <div class="pick" id="pick"></div>
     <button class="cta" id="send">Отправить заявку</button>
   </section>
 
@@ -137,6 +255,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.005e
     <button class="cta ghost" id="check">Проверить статус</button>
     <div id="mine" style="margin-top:20px"></div>
   </section>
+  <footer class="foot"><a href="https://vk.ru/modumava" target="_blank" rel="noopener noreferrer">Группа проекта ВК</a><span>MODUM PASS</span></footer>
 </div>
 
 <script>
@@ -166,16 +285,17 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const levelOf=item=>{const n=String(item).replace(T,'');return +(Object.keys(ITEMS).find(l=>ITEMS[l].includes(n))||0)};
 const done=l=>Object.values(known).find(r=>levelOf(r.item)==l&&r.status!=='no');
 async function fetchCodes(codes){const r=await fetch(API+'?codes='+encodeURIComponent(codes.join(',')));const d=await r.json();if(!d.ok)throw new Error(d.error||'bad');return d.items}
-function lvls(){if(!gender){$('#lv').innerHTML='<div class="empty">Выберите пол, и здесь появятся элементы для каждого уровня.</div>';return}
- $('#lv').innerHTML=Object.keys(ITEMS).map(l=>{const d=done(l);return `<button data-l="${l}" aria-pressed="${l==lvl&&!d}" class="${d?'done':''}"><b>${l}</b><span>${nm(l)}<small>${l} уровень</small></span>${d?`<em class="st ${d.status==='ok'?'ok':''}">${ST[d.status][0]}</em>`:'<em></em>'}</button>`}).join('');
+function pick(){const e=$('#pick');if(!e)return;if(!gender){e.innerHTML='';return}if(done(lvl)){e.innerHTML='';return}e.innerHTML='<span>Вы выбрали: <b>'+esc(nm(lvl))+'</b></span><em>'+lvl+' уровень</em>'}
+function lvls(){pick();if(!gender){$('#lv').innerHTML='<div class="empty">Выберите пол, и здесь появятся элементы для каждого уровня.</div>';return}
+ $('#lv').innerHTML=Object.keys(ITEMS).map(l=>{const d=done(l);return `<button data-l="${l}" aria-pressed="${l==lvl&&!d}" class="${d?'done':''}"><b>${l}</b><span>${ITEMS[l][gender==='Ж'?0:1]}<small>Drain metallic</small></span>${d?`<em class="st ${d.status==='ok'?'ok':''}">${ST[d.status][0]}</em>`:'<em></em>'}</button>`}).join('');
  document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(done(l)){toast(0,'Заявка уже подана','На данный уровень заявка уже была направлена.');return}lvl=l;lvls()})}
 function show(items,empty){
- $('#mine').innerHTML=items.length?[...items].reverse().map(r=>`<div class="req ${r.status==='wait'?'':r.status}"><div class="no">Заявка № ${fmt(r.code)}</div><div class="rh"><div><b>${esc(r.item)}</b><small>${esc(r.net)} · ${levelOf(r.item)} уровень</small></div><span class="chip">${ST[r.status][0]}</span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="last ${r.status==='wait'?'':'on'}"></i></div><p class="msg">${ST[r.status][1]}</p>${r.status==='no'&&(r.reason||r['причина'])?`<p class="msg" style="margin-top:8px"><b>Причина:</b> ${esc(r.reason||r['причина'])}</p>`:''}</div>`).join(''):(empty?'<div class="empty">Заявка с таким номером не найдена. Проверьте правильность ввода.</div>':'')}
+ $('#mine').innerHTML=items.length?[...items].reverse().map(r=>`<div class="req ${r.status==='wait'?'':r.status}"><div class="no">Заявка № ${fmt(r.code)}</div><div class="rh"><div><b>${esc(r.item)}</b><small>${esc(r.net)} · ${levelOf(r.item)} уровень</small></div><span class="chip">${ST[r.status][0]}</span></div><div class="tl"><div class="s on"><i></i><span>Отправлена</span></div><div class="s ${r.status==='wait'?'cur':'on'}"><i></i><span>Рассмотрение</span></div><div class="s ${r.status==='ok'?'on':r.status==='no'?'bad':''}"><i></i><span>${r.status==='ok'?'Одобрена':r.status==='no'?'Отклонена':'Решение'}</span></div></div><p class="msg">${ST[r.status][1]}</p>${r.status==='no'&&(r.reason||r['причина'])?`<p class="msg" style="margin-top:8px"><b>Причина:</b> ${esc(r.reason||r['причина'])}</p>`:''}</div>`).join(''):(empty?'<div class="empty">Заявка с таким номером не найдена. Проверьте правильность ввода.</div>':'')}
 function toast(ok,t,s){const e=$('#toast');$('#ti').textContent=ok?'✓':'!';$('#ti').style.background=ok?'var(--ok)':'var(--err)';$('#tt').textContent=t;$('#ts').textContent=s;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3600)}
 document.querySelectorAll('#net button').forEach(b=>b.onclick=()=>{net=b.dataset.n;document.querySelectorAll('#net button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 document.querySelectorAll('#gnd button').forEach(b=>b.onclick=()=>{gender=b.dataset.g;document.querySelectorAll('#gnd button').forEach(x=>x.setAttribute('aria-pressed',x===b));lvls()});
 const scrollTo_=()=>setTimeout(()=>$('#status').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),350);
-function showNew(c){$('#newno').innerHTML=`<div class="newno"><small>Номер вашей заявки</small><b>${fmt(c)}</b><button id="copy" type="button">Скопировать номер</button><p>Сохраните этот номер. Он нужен для проверки статуса заявки и больше нигде не отображается.</p></div>`;
+function showNew(c){$('#newno').innerHTML=`<div class="newno"><div class="okc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Заявка принята</h3><small>Номер вашей заявки</small><b>${fmt(c)}</b><button id="copy" type="button">Скопировать номер</button><p>Сохраните этот номер. Он нужен для проверки статуса заявки и больше нигде не отображается.</p></div>`;
  $('#copy').onclick=()=>{try{navigator.clipboard.writeText(fmt(c)).then(()=>toast(1,'Номер скопирован',fmt(c)),()=>toast(0,'Не удалось скопировать','Запишите номер вручную.'))}catch(e){toast(0,'Не удалось скопировать','Запишите номер вручную.')}}}
 $('#send').onclick=async()=>{if(busy)return;const vk=$('#vk').value.trim(),id=$('#gid').value.trim();
  if(!validVk(vk)){toast(0,'Заявка не отправлена','Укажите ссылку на профиль ВКонтакте вида vk.com/id123456.');$('#vk').focus();return}
